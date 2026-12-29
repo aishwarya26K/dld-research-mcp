@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dld-research-mcp"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "fastmcp==4.2.10",
+  "psycopg2-binary==2.9.13",
+  "uvicorn==0.58.0",
+]
+
+[project.scripts]
+dld-research-mcp = "dld_mcp.server:main"
+dld-research-mcp-http = "dld_mcp.http:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

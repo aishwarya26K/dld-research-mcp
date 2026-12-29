@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: dld-research-auth
+    runtime: static
+    rootDir: auth-ui
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_SUPABASE_URL
+        value: https://mhethfdsuvrgaodryqei.supabase.co
+      - key: VITE_SUPABASE_PUBLISHABLE_KEY
+        sync: false
+  - type: web
+    name: dld-research-mcp
+    runtime: python
+    region: frankfurt
+    plan: starter
+    buildCommand: pip install .
+    startCommand: python -m dld_mcp.http
+    healthCheckPath: /health
+    envVars:
+      - key: DLD_DATABASE_URL
+        sync: false
+      - key: DLD_SUPABASE_URL
+        sync: false
+      - key: DLD_MCP_ALLOWED_CLIENT_IDS
+        sync: false

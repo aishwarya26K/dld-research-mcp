@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+node_modules/
+.env
+.env.*
+*.credential
+*.key
+build/
+.build-check/
+supabase/.temp/
+dist/
+sales_staging_*.csv
+transactions-*.csv
