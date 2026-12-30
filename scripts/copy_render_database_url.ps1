@@ -7,4 +7,4 @@ $encodedPassword = [uri]::EscapeDataString($password)
 $databaseUrl = "postgresql://dld_mcp_reader.mhethfdsuvrgaodryqei:$encodedPassword@aws-1-eu-west-1.pooler.supabase.com:5432/postgres"
 Set-Clipboard -Value $databaseUrl
 Remove-Variable password, encodedPassword, databaseUrl
-Write-Host 'Read-only database URL copied to clipboard. Paste it into Render DLD_DATABASE_URL, then clear your clipboard.'
+Write-Host "Read-only database URL copied to clipboard. Paste it into Render DLD_DATABASE_URL, then run: Set-Clipboard -Value ' '"
