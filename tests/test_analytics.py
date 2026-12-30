@@ -40,6 +40,23 @@ class AnalyticsTests(unittest.TestCase):
                 _compare('area', ['Business Bay', 'business bay'], None, None, None)
             query.assert_not_called()
 
+    def test_comparison_aggregates_case_variant_labels(self):
+        batch = {'id': 2, 'window_end': __import__('datetime').date(2026, 12, 17),
+                 'source_url': 'source'}
+        row = {'name': 'business bay', 'sales_count': 2755,
+               'median_price_aed': Decimal('2000000'),
+               'median_price_per_sqm_aed': Decimal('23000'),
+               'first_sale_date': __import__('datetime').date(2026, 6, 17),
+               'last_sale_date': __import__('datetime').date(2026, 12, 17)}
+        with patch.object(analytics, '_latest_batch', return_value=batch), \
+             patch.object(analytics, '_query', return_value=[row]) as query:
+            result = analytics.compare_entities('area', ['BUSINESS BAY'])
+        sql, params = query.call_args.args
+        self.assertIn('select lower(s.area_name) as name', sql)
+        self.assertIn('group by lower(s.area_name)', sql)
+        self.assertEqual(params[1], ['business bay'])
+        self.assertEqual(result['comparisons'][0]['sales_count'], 2755)
+
     def test_comparable_filters_are_parameterized(self):
         batch = {'id': 2, 'window_end': __import__('datetime').date(2026, 12, 17),
                  'source_url': 'source'}

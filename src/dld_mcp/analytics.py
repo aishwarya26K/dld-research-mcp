@@ -124,7 +124,9 @@ def compare_entities(kind: str, names: list[str], from_date: date | None = None,
     if property_type:
         where.append("lower(s.property_subtype)=lower(%s)")
         params.append(property_type)
-    sql = f"""select {column} as name, count(*)::integer as sales_count,
+    # DLD labels can differ only by case. Aggregate on the same normalized
+    # key used by the filter so a requested area or project has one total.
+    sql = f"""select lower({column}) as name, count(*)::integer as sales_count,
         percentile_cont(0.5) within group (order by s.transaction_value_aed) as median_price_aed,
         percentile_cont(0.5) within group
           (order by s.transaction_value_aed / nullif(s.actual_area_sqm,0))
@@ -132,7 +134,7 @@ def compare_entities(kind: str, names: list[str], from_date: date | None = None,
         min(s.instance_date)::date as first_sale_date,
         max(s.instance_date)::date as last_sale_date
         from dld.sales_transactions s where {' and '.join(where)}
-        group by {column} order by {column}"""
+        group by lower({column}) order by lower({column})"""
     rows = _query(sql, params)
     by_name = {row["name"].lower(): row for row in rows}
     comparisons = []
