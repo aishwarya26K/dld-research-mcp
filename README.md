@@ -90,7 +90,7 @@ The hosted entrypoint is `python -m dld_mcp.http`. It serves Streamable HTTP at
 the read-only database URL, public HTTPS origin, and OAuth provider configuration
 are present. The existing `dld_mcp.server` entrypoint remains local STDIO.
 
-`render.yaml` defines a free static Auth site and a paid Starter MCP web service
+`render.yaml` defines a free static Auth site and a free MCP web service
 in Frankfurt. Render installs
 the package with `pip install .` and starts the hosted entrypoint. Its
 `RENDER_EXTERNAL_URL` supplies the public origin automatically; set
@@ -103,6 +103,10 @@ following variables must be entered in Render's environment settings:
 | `DLD_SUPABASE_URL` | Supabase project HTTPS origin (set in `render.yaml`) |
 | `DLD_MCP_ALLOWED_CLIENT_IDS` | Comma-separated approved Supabase OAuth client IDs |
 | `DLD_SUPABASE_JWT_ALGORITHM` | Supabase Auth signing algorithm, `ES256` (default) or `RS256`; must match the project's JWKS |
+
+Render Free web services spin down when idle, so the first MCP connection
+after inactivity can time out while the instance starts. This tier is for
+deployment and authentication testing, not an availability guarantee.
 
 The HTTP server uses Supabase Auth for OAuth discovery, then requires a signed
 access token with this exact `/mcp` URL as its audience and an approved OAuth
