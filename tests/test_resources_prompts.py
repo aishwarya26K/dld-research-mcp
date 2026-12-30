@@ -34,6 +34,11 @@ class ResourcePromptTests(unittest.TestCase):
                 body = result.messages[0].content.text
                 self.assertIn('current listings data is required', body)
                 self.assertIn('search_transactions', body)
+                wrapped = await client.call_tool('get_prompt', {
+                    'name': 'analyze-my-budget',
+                    'arguments': {'max_budget_aed': '250000', 'area': 'BUSINESS BAY'},
+                })
+                self.assertIn('BUSINESS BAY', json.loads(wrapped.data)['messages'][0]['content'])
         asyncio.run(check())
 
     def test_source_resource_reports_batch_provenance(self):

@@ -81,12 +81,13 @@ class AnalyticsTests(unittest.TestCase):
         self.assertNotIn('historical_registration_groups', result)
         query.assert_not_called()
 
-    def test_mcp_exposes_all_twelve_tools_and_validates_inputs(self):
+    def test_mcp_exposes_research_and_prompt_tools_and_validates_inputs(self):
         async def check():
             async with Client(mcp) as client:
                 names = {tool.name for tool in await client.list_tools()}
-                self.assertEqual(len(names), 12)
+                self.assertEqual(len(names), 14)
                 self.assertIn('estimate_property_value', names)
+                self.assertIn('get_prompt', names)
                 result = await client.call_tool('calculate_mortgage', {
                     'principal_aed': 120000, 'annual_interest_rate_pct': 0, 'years': 10})
                 self.assertEqual(result.data['monthly_payment_aed'], '1000.00')

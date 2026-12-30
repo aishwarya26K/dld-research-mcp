@@ -5,6 +5,7 @@ from decimal import Decimal
 from typing import Optional
 
 from fastmcp import FastMCP
+from fastmcp.server.transforms import PromptsAsTools
 from pydantic import BaseModel, Field, model_validator
 
 from .search import SearchInput, search_transactions as search_sales
@@ -200,6 +201,7 @@ def generate_market_report(area: str = Field(min_length=1),
 
 register_resources(mcp)
 register_prompts(mcp)
+mcp.add_transform(PromptsAsTools(mcp))
 
 
 def main():

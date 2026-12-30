@@ -82,6 +82,10 @@ Five reusable prompts are available: `analyze-my-budget`,
 instructions; they do not query the database themselves. They explicitly
 distinguish registered sales from active listings and avoid invented rent or
 fee assumptions.
+For clients that expose tools but not MCP prompt retrieval, FastMCP also exposes
+`list_prompts` and `get_prompt` as tool adapters. These call the same registered
+prompts on the server, including its authentication checks; they are not
+separate copies of the prompt text.
 
 Run tests with `python -m unittest discover -s tests` after installing the
 project. The database integration requires a configured connection string.
