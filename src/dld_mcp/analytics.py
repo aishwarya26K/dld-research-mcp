@@ -24,7 +24,8 @@ def _query(sql: str, params: tuple | list = ()) -> list[dict]:
 
 
 def _latest_batch() -> dict:
-    rows = _query("""select id, window_start, window_end, row_count, source_url
+    rows = _query("""select id, source_file, source_sha256, imported_at,
+        window_start, window_end, row_count, source_url
         from dld.import_batches order by id desc limit 1""")
     if not rows:
         raise RuntimeError("No DLD import is available")

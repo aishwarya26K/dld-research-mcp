@@ -9,6 +9,8 @@ from pydantic import BaseModel, Field, model_validator
 
 from .search import SearchInput, search_transactions as search_sales
 from . import analytics
+from .resources import register_resources
+from .prompts import register_prompts
 
 mcp = FastMCP("DLD Property Market Research")
 
@@ -194,6 +196,10 @@ def generate_market_report(area: str = Field(min_length=1),
                            property_type: Optional[str] = None) -> dict:
     """Compile sale counts, medians and monthly trends for a market area."""
     return analytics.generate_market_report(area, property_type)
+
+
+register_resources(mcp)
+register_prompts(mcp)
 
 
 def main():

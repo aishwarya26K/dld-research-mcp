@@ -102,4 +102,9 @@ class HostedMcpTests(unittest.TestCase):
                         "clientInfo": {"name": "test", "version": "1"},
                     }}, headers={"Accept": "application/json, text/event-stream"})
                 self.assertEqual(response.status_code, 401)
+                for method in ("resources/list", "prompts/list"):
+                    response = await client.post("/mcp", json={
+                        "jsonrpc": "2.0", "id": 2, "method": method,
+                    }, headers={"Accept": "application/json, text/event-stream"})
+                    self.assertEqual(response.status_code, 401)
         asyncio.run(check())

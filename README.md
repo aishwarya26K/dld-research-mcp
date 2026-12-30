@@ -62,6 +62,27 @@ source and whole-property validation are needed for that capability.
 The dataset has no rental records; rental yield is calculated only from caller
 inputs. Financial calculations do not supply assumed fee or interest rates.
 
+## Resources and prompts
+
+The server exposes three fixed JSON resources: `market://data-source` (source
+URL, source hash, import timestamp and date coverage), `market://methodology`
+(definitions and limitations), and `market://summary` (latest-batch sale count
+and median registered price). Dynamic templates are
+`transaction://{transaction_id}` (DLD transaction number),
+`area://{area_slug}` and `project://{project_slug}` (count, median and dates).
+Slugs are lowercase words joined by hyphens, such as `area://business-bay`.
+Unknown or ambiguous identifiers fail rather than returning an arbitrary row.
+Resources read only the latest import and use the same read-only database login
+as tools. The hosted `/mcp` endpoint requires the same OAuth token for resource
+and prompt requests as for tool calls.
+
+Five reusable prompts are available: `analyze-my-budget`,
+`compare-investment-areas`, `estimate-property-price`,
+`prepare-investment-report`, and `explain-market-trends`. Prompts provide host
+instructions; they do not query the database themselves. They explicitly
+distinguish registered sales from active listings and avoid invented rent or
+fee assumptions.
+
 Run tests with `python -m unittest discover -s tests` after installing the
 project. The database integration requires a configured connection string.
 
