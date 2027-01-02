@@ -22,7 +22,8 @@ def _declined(action: str) -> dict:
 async def elicit_recent_sales_area(ctx: Context) -> str | dict | InputRequiredResult:
     """Collect a missing area without retaining state or querying the database."""
     request = ctx.request_context
-    if request is None or request.session.client_capabilities.elicitation is None:
+    capabilities = request.session.client_capabilities if request is not None else None
+    if capabilities is None or capabilities.elicitation is None:
         return _missing_area()
 
     if request.protocol_version >= "2026-07-28":

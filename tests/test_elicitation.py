@@ -1,11 +1,13 @@
 import asyncio
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from fastmcp import Client
 from fastmcp.client.elicitation import ElicitResult
 
 from dld_mcp.server import mcp
+from dld_mcp.elicitation import elicit_recent_sales_area
 
 
 class ElicitationTests(unittest.TestCase):
@@ -54,6 +56,12 @@ class ElicitationTests(unittest.TestCase):
                     self.assertEqual(result.data["missing_fields"], ["area_or_project"])
                     query.assert_not_called()
         asyncio.run(check())
+
+    def test_missing_capabilities_object_gets_actionable_result(self):
+        context = SimpleNamespace(request_context=SimpleNamespace(
+            session=SimpleNamespace(client_capabilities=None)))
+        result = asyncio.run(elicit_recent_sales_area(context))
+        self.assertEqual(result["status"], "input_required")
 
     def test_provided_location_skips_elicitation(self):
         async def handler(*_args):
