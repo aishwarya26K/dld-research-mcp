@@ -39,6 +39,14 @@ elicitation when the client advertises that capability. FastMCP 4 uses
 the modern stateless protocol. A client without elicitation support receives
 `status: input_required` and `missing_fields: ["area_or_project"]`; no database
 query runs. Declined or cancelled requests also stop before querying.
+Test the interactive STDIO path with
+`py -3.11 scripts/test_elicitation_client.py --area "BUSINESS BAY"`.
+Omit `--area` to enter an area at the terminal when the MCP client asks.
+For the hosted path, set `DLD_TEST_OAUTH_CLIENT_ID` to an already-approved
+Python OAuth client ID and run the same script with `--remote`. Its localhost
+callback uses port 63609; that redirect must belong to the approved client.
+Complete browser authorization when prompted. A Codex connection that does
+not advertise elicitation receives the structured `input_required` fallback.
 
 ## Tools
 
