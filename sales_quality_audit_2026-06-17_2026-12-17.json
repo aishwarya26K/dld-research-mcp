@@ -1,0 +1,262 @@
+{
+  "coverage_end": "2026-12-17",
+  "coverage_start": "2026-06-17",
+  "duplicate_transaction_groups": [
+    {
+      "source_rows": [
+        45925,
+        45926
+      ],
+      "transaction_number": "11-19830-2026",
+      "varying_fields": [
+        "nearest_metro"
+      ]
+    },
+    {
+      "source_rows": [
+        46819,
+        46820
+      ],
+      "transaction_number": "11-20752-2026",
+      "varying_fields": [
+        "nearest_metro"
+      ]
+    },
+    {
+      "source_rows": [
+        47231,
+        47232
+      ],
+      "transaction_number": "11-21181-2026",
+      "varying_fields": [
+        "nearest_metro"
+      ]
+    },
+    {
+      "source_rows": [
+        47358,
+        47359
+      ],
+      "transaction_number": "11-21309-2026",
+      "varying_fields": [
+        "nearest_metro"
+      ]
+    },
+    {
+      "source_rows": [
+        47425,
+        47426
+      ],
+      "transaction_number": "11-21376-2026",
+      "varying_fields": [
+        "nearest_metro"
+      ]
+    },
+    {
+      "source_rows": [
+        49458,
+        49459
+      ],
+      "transaction_number": "11-23448-2026",
+      "varying_fields": [
+        "nearest_metro"
+      ]
+    },
+    {
+      "source_rows": [
+        53611,
+        53612
+      ],
+      "transaction_number": "11-27744-2026",
+      "varying_fields": [
+        "nearest_metro"
+      ]
+    },
+    {
+      "source_rows": [
+        54055,
+        54056
+      ],
+      "transaction_number": "11-28204-2026",
+      "varying_fields": [
+        "nearest_metro"
+      ]
+    },
+    {
+      "source_rows": [
+        54250,
+        54251
+      ],
+      "transaction_number": "11-28414-2026",
+      "varying_fields": [
+        "nearest_metro"
+      ]
+    },
+    {
+      "source_rows": [
+        58717,
+        58718
+      ],
+      "transaction_number": "11-33033-2026",
+      "varying_fields": [
+        "nearest_metro"
+      ]
+    },
+    {
+      "source_rows": [
+        59082,
+        59083
+      ],
+      "transaction_number": "11-33409-2026",
+      "varying_fields": [
+        "nearest_metro"
+      ]
+    },
+    {
+      "source_rows": [
+        60116,
+        60117
+      ],
+      "transaction_number": "11-34467-2026",
+      "varying_fields": [
+        "nearest_metro"
+      ]
+    }
+  ],
+  "interpretation": "Low amounts and repeated transaction numbers are review flags, not proof of invalid sales. No records were removed.",
+  "low_value_screening_aed": {
+    "250000": {
+      "by_month": {
+        "2026-06": 18,
+        "2026-07": 255,
+        "2026-08": 154,
+        "2026-09": 10,
+        "2026-10": 11,
+        "2026-11": 11,
+        "2026-12": 88
+      },
+      "percent_of_rows": 0.766,
+      "procedures": {
+        "Delayed Sell": 3,
+        "Development Registration": 11,
+        "Sale": 517,
+        "Sale On Payment Plan": 3,
+        "Sell - Pre registration": 12,
+        "Sell Development": 1
+      },
+      "records": 547,
+      "subtypes": {
+        "Airport": 1,
+        "Commercial": 17,
+        "Flat": 466,
+        "General Use": 1,
+        "Hotel Apartment": 5,
+        "Hotel Rooms": 2,
+        "Office": 12,
+        "Residential": 8,
+        "Shop": 26,
+        "Villa": 9
+      },
+      "top_areas": {
+        "BURJ KHALIFA": 31,
+        "BUSINESS BAY": 39,
+        "DUBAI HILLS": 19,
+        "DUBAI MARINA": 58,
+        "DUBAI STUDIO CITY": 14,
+        "INTERNATIONAL CITY PH 1": 96,
+        "JUMEIRAH LAKES TOWERS": 21,
+        "JUMEIRAH VILLAGE CIRCLE": 96,
+        "PALM JUMEIRAH": 10,
+        "SOBHA HEARTLAND": 34
+      },
+      "top_days": {
+        "2026-07-23": 32,
+        "2026-07-24": 22,
+        "2026-07-27": 34,
+        "2026-07-28": 30,
+        "2026-07-29": 33,
+        "2026-07-30": 38,
+        "2026-08-05": 21,
+        "2026-08-06": 22,
+        "2026-08-10": 36,
+        "2026-12-01": 81
+      }
+    },
+    "50000": {
+      "by_month": {
+        "2026-06": 5,
+        "2026-07": 178,
+        "2026-08": 97,
+        "2026-09": 1,
+        "2026-10": 1,
+        "2026-11": 2,
+        "2026-12": 63
+      },
+      "percent_of_rows": 0.486,
+      "procedures": {
+        "Development Registration": 4,
+        "Sale": 342,
+        "Sell - Pre registration": 1
+      },
+      "records": 347,
+      "subtypes": {
+        "Commercial": 4,
+        "Flat": 333,
+        "Hotel Apartment": 2,
+        "Shop": 6,
+        "Villa": 2
+      },
+      "top_areas": {
+        "BURJ KHALIFA": 24,
+        "BUSINESS BAY": 20,
+        "DUBAI HILLS": 11,
+        "DUBAI MARINA": 47,
+        "DUBAI STUDIO CITY": 10,
+        "INTERNATIONAL CITY PH 1": 65,
+        "JUMEIRAH LAKES TOWERS": 18,
+        "JUMEIRAH VILLAGE CIRCLE": 63,
+        "PALM JUMEIRAH": 9,
+        "SOBHA HEARTLAND": 25
+      },
+      "top_days": {
+        "2026-07-23": 24,
+        "2026-07-24": 18,
+        "2026-07-27": 23,
+        "2026-07-28": 16,
+        "2026-07-29": 26,
+        "2026-07-30": 32,
+        "2026-08-05": 18,
+        "2026-08-06": 16,
+        "2026-08-10": 25,
+        "2026-12-01": 63
+      }
+    }
+  },
+  "missing_fields": {
+    "master_project": 71112,
+    "nearest_landmark": 29995,
+    "nearest_mall": 39776,
+    "nearest_metro": 38961,
+    "parking": 11911,
+    "procedure_area_sqm": 1,
+    "project_name": 5625,
+    "property_subtype": 958,
+    "rooms": 5701,
+    "usage_name": 71424
+  },
+  "observed_first_date": "2026-06-17",
+  "observed_last_date": "2026-12-17",
+  "rows": 71424,
+  "rows_by_month": {
+    "2026-06": 6399,
+    "2026-07": 14123,
+    "2026-08": 11843,
+    "2026-09": 11180,
+    "2026-10": 11902,
+    "2026-11": 10619,
+    "2026-12": 5358
+  },
+  "source_sha256": "1c0791de73ee9f256e73a7f7f4ed8a25c2b4236071778127b7e644a0caaa8040",
+  "staging_sha256": "7475f6bef13b0ffd4d5892aaa515a346e313c5463535f774625d4d83e8396045",
+  "unique_transaction_numbers": 71412
+}

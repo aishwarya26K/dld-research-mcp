@@ -33,6 +33,12 @@ result as a completed registration.
 `get_recent_sales` returns the latest registrations for a required area or
 project, with optional subtype and room filters. It uses the same cursor
 pagination and reports the dataset's `data_through` date.
+If neither location is supplied, it requests a Dubai area through MCP
+elicitation when the client advertises that capability. FastMCP 4 uses
+`ctx.elicit()` on handshake connections and an input-required round trip on
+the modern stateless protocol. A client without elicitation support receives
+`status: input_required` and `missing_fields: ["area_or_project"]`; no database
+query runs. Declined or cancelled requests also stop before querying.
 
 ## Tools
 
@@ -61,6 +67,11 @@ search therefore returns no groups or purchase options. A current listings
 source and whole-property validation are needed for that capability.
 The dataset has no rental records; rental yield is calculated only from caller
 inputs. Financial calculations do not supply assumed fee or interest rates.
+The repeatable [sales data quality audit](docs/data-quality-audit-2026-12-30.md)
+documents low-value registrations, repeated transaction numbers, missing
+fields, and their limits for market analysis. Run it with
+`py -3.11 scripts/audit_sales_quality.py` when reviewing this batch. Audit
+thresholds flag records for investigation; they do not delete sales.
 
 ## Resources and prompts
 

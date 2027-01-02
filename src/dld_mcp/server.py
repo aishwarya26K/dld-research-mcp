@@ -4,14 +4,16 @@ from datetime import date
 from decimal import Decimal
 from typing import Optional
 
-from fastmcp import FastMCP
+from fastmcp import Context, FastMCP
 from fastmcp.server.transforms import PromptsAsTools
+from mcp.types import InputRequiredResult
 from pydantic import BaseModel, Field, model_validator
 
 from .search import SearchInput, search_transactions as search_sales
 from . import analytics
 from .resources import register_resources
 from .prompts import register_prompts
+from .elicitation import elicit_recent_sales_area
 
 mcp = FastMCP("DLD Property Market Research")
 
@@ -69,7 +71,8 @@ def search_transactions(
 
 
 @mcp.tool
-def get_recent_sales(
+async def get_recent_sales(
+    ctx: Context,
     area: Optional[str] = None,
     project: Optional[str] = None,
     property_type: Optional[str] = None,
@@ -77,15 +80,22 @@ def get_recent_sales(
     limit: int = 10,
     cursor_date: Optional[str] = None,
     cursor_id: Optional[int] = None,
-) -> dict:
+) -> dict | InputRequiredResult:
     """Get the latest completed DLD sales in an area or project.
 
-    Provide at least one of area or project. Set limit to the number requested
+    Provide at least one of area or project. When both are missing, the server
+    asks for an area if the client supports MCP elicitation; otherwise it
+    returns a structured request for the missing location. Set limit to the number requested
     by the user (1–100). Results are ordered newest first by registration
     timestamp, then stable row ID. They are completed sales, not live listings.
     `data_through` states the dataset's latest covered date; use next_cursor
     for the next page.
     """
+    if not area and not project:
+        elicited = await elicit_recent_sales_area(ctx)
+        if not isinstance(elicited, str):
+            return elicited
+        area = elicited
     request = RecentSalesInput(
         area=area, project=project, property_type=property_type, rooms=rooms,
         limit=limit, cursor_date=cursor_date, cursor_id=cursor_id,
